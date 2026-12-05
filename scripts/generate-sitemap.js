@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://kenshomediagroup.com';
+const BASE_URL = 'https://www.kenshomediagroup.com';
 const BLOG_DIR = './src/content/blogs';
 const SITEMAP_PATH = './public/sitemap.xml';
 
