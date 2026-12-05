@@ -20,8 +20,8 @@ if (typeof window !== 'undefined') {
 }
 
 const SITE_URL = 'https://www.kenshomediagroup.com';
-const DEFAULT_TITLE = 'Kensho Media | Best Social Media Marketing & Digital Agency – Doha, Qatar';
-const DEFAULT_DESCRIPTION = 'Kensho Media is the leading digital marketing and social media agency in Doha, Qatar. We specialize in social media management, SEO, cinematic media production, and growth strategies for premium brands in Qatar.';
+const DEFAULT_TITLE = 'Kensho Media | Social Media & Digital Agency in Doha, Qatar';
+const DEFAULT_DESCRIPTION = 'Kensho Media is a social media marketing and digital agency in Doha, Qatar. Social media, SEO, video production and growth for brands.';
 
 const ROUTE_META = {
   '/': { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
@@ -39,11 +39,11 @@ const ROUTE_META = {
   },
   '/blogs': {
     title: 'Our Blogs | Insights on Digital Marketing & Social Media – Kensho Media',
-    description: 'Thoughts, strategies and trends in digital marketing, social media and content from the Kensho Media team in Doha, Qatar.',
+    description: 'Thoughts, strategies and trends in digital marketing, social media and content from the Kensho Media team in Doha, Qatar. Practical advice for brands.',
   },
   '/contact': {
     title: 'Contact Kensho Media | Start Your Story in Doha, Qatar',
-    description: "Contact Kensho Media in Doha, Qatar. Start your brand's next chapter with our social media, production and marketing team.",
+    description: "Contact Kensho Media in Doha, Qatar. Start your brand's next chapter with our social media, production and marketing team. Call, WhatsApp or send a message.",
   },
 };
 
