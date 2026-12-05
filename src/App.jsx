@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import CustomCursor from './components/CustomCursor';
+import { servicePages } from './data/servicePages';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,8 +20,8 @@ if (typeof window !== 'undefined') {
 }
 
 const SITE_URL = 'https://www.kenshomediagroup.com';
-const DEFAULT_TITLE = 'Kensho Media | Best Social Media Marketing & Digital Agency – Doha, Qatar';
-const DEFAULT_DESCRIPTION = 'Kensho Media is the leading digital marketing and social media agency in Doha, Qatar. We specialize in social media management, SEO, cinematic media production, and growth strategies for premium brands in Qatar.';
+const DEFAULT_TITLE = 'Kensho Media | Social Media & Digital Agency in Doha, Qatar';
+const DEFAULT_DESCRIPTION = 'Kensho Media is a social media marketing and digital agency in Doha, Qatar. Social media, SEO, video production and growth for brands.';
 
 const ROUTE_META = {
   '/': { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
@@ -38,13 +39,17 @@ const ROUTE_META = {
   },
   '/blogs': {
     title: 'Our Blogs | Insights on Digital Marketing & Social Media – Kensho Media',
-    description: 'Thoughts, strategies and trends in digital marketing, social media and content from the Kensho Media team in Doha, Qatar.',
+    description: 'Thoughts, strategies and trends in digital marketing, social media and content from the Kensho Media team in Doha, Qatar. Practical advice for brands.',
   },
   '/contact': {
     title: 'Contact Kensho Media | Start Your Story in Doha, Qatar',
-    description: "Contact Kensho Media in Doha, Qatar. Start your brand's next chapter with our social media, production and marketing team.",
+    description: "Contact Kensho Media in Doha, Qatar. Start your brand's next chapter with our social media, production and marketing team. Call, WhatsApp or send a message.",
   },
 };
+
+for (const [slug, page] of Object.entries(servicePages)) {
+  ROUTE_META[`/${slug}`] = { title: page.title, description: page.description };
+}
 
 const blogFiles = import.meta.glob('/src/content/blogs/*.md', { query: '?raw', import: 'default', eager: true });
 const blogMetaBySlug = {};
@@ -113,6 +118,7 @@ const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const Services = lazy(() => import('./pages/Services'));
 const KenshoOne = lazy(() => import('./pages/KenshoOne'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Admin = lazy(() => import('./pages/Admin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -179,6 +185,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/social-media-marketing" element={<ServicePage />} />
+            <Route path="/branding-media-production" element={<ServicePage />} />
+            <Route path="/web-development-seo" element={<ServicePage />} />
+            <Route path="/digital-marketing-ads" element={<ServicePage />} />
             <Route path="/kensho-one" element={<KenshoOne />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:id" element={<BlogDetail />} />

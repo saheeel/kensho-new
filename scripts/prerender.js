@@ -33,7 +33,8 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
-const routes = ['/', '/about', '/services', '/kensho-one', '/blogs', '/contact'];
+const routes = ['/', '/about', '/services', '/kensho-one', '/blogs', '/contact',
+  '/social-media-marketing', '/branding-media-production', '/web-development-seo', '/digital-marketing-ads'];
 const blogDir = './src/content/blogs';
 if (fs.existsSync(blogDir)) {
   for (const file of fs.readdirSync(blogDir)) {

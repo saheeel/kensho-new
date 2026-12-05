@@ -58,6 +58,7 @@ const Services = () => {
   const services = [
     {
       id: 'branding',
+      href: '/branding-media-production',
       num: '01',
       title: 'BRANDING & MEDIA PRODUCTION',
       subtitle: 'THE VISUAL IDENTITY SYSTEM',
@@ -66,6 +67,7 @@ const Services = () => {
     },
     {
       id: 'web',
+      href: '/web-development-seo',
       num: '02',
       title: 'WEB DEVELOPMENT & SEO',
       subtitle: 'THE DIGITAL ECOSYSTEM',
@@ -74,6 +76,7 @@ const Services = () => {
     },
     {
       id: 'marketing',
+      href: '/digital-marketing-ads',
       num: '03',
       title: 'DIGITAL MARKETING & ADS',
       subtitle: 'THE ACQUISITION ENGINE',
@@ -82,6 +85,7 @@ const Services = () => {
     },
     {
       id: 'social',
+      href: '/social-media-marketing',
       num: '04',
       title: 'SOCIAL MEDIA MARKETING',
       subtitle: 'THE ATTENTION ECONOMY',
@@ -143,7 +147,10 @@ const Services = () => {
                        <div className="feature-tags">
                         {service.features.map(f => <span key={f}>{f}</span>)}
                        </div>
+                       <div style={{display:'flex',gap:'2rem',flexWrap:'wrap'}}>
+                       <a href={service.href} className="service-cta-link">LEARN MORE →</a>
                        <a href="/contact" className="service-cta-link" onMouseEnter={() => prefetchPage('/contact')}>INITIATE INQUIRY →</a>
+                       </div>
                     </div>
                   </div>
                </div>
