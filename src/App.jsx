@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import CustomCursor from './components/CustomCursor';
+import { servicePages } from './data/servicePages';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +46,10 @@ const ROUTE_META = {
     description: "Contact Kensho Media in Doha, Qatar. Start your brand's next chapter with our social media, production and marketing team.",
   },
 };
+
+for (const [slug, page] of Object.entries(servicePages)) {
+  ROUTE_META[`/${slug}`] = { title: page.title, description: page.description };
+}
 
 const blogFiles = import.meta.glob('/src/content/blogs/*.md', { query: '?raw', import: 'default', eager: true });
 const blogMetaBySlug = {};
@@ -113,6 +118,7 @@ const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const Services = lazy(() => import('./pages/Services'));
 const KenshoOne = lazy(() => import('./pages/KenshoOne'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Admin = lazy(() => import('./pages/Admin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -179,6 +185,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/social-media-marketing" element={<ServicePage />} />
+            <Route path="/branding-media-production" element={<ServicePage />} />
+            <Route path="/web-development-seo" element={<ServicePage />} />
+            <Route path="/digital-marketing-ads" element={<ServicePage />} />
             <Route path="/kensho-one" element={<KenshoOne />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:id" element={<BlogDetail />} />

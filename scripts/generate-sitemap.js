@@ -16,6 +16,10 @@ const generateSitemap = () => {
     { url: '/kensho-one', priority: '0.9', changefreq: 'weekly' },
     { url: '/blogs', priority: '0.9', changefreq: 'weekly' },
     { url: '/contact', priority: '0.7', changefreq: 'monthly' },
+    { url: '/social-media-marketing', priority: '0.8', changefreq: 'monthly' },
+    { url: '/branding-media-production', priority: '0.8', changefreq: 'monthly' },
+    { url: '/web-development-seo', priority: '0.8', changefreq: 'monthly' },
+    { url: '/digital-marketing-ads', priority: '0.8', changefreq: 'monthly' },
   ];
 
   // Get all blog files
