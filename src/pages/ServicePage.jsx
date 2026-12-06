@@ -7,11 +7,13 @@ import NotFound from './NotFound';
 import './Services.css';
 import './ServicePage.css';
 
+const NO_FAQS = [];
+
 const ServicePage = () => {
   const { pathname } = useLocation();
   const slug = pathname.replace(/^\//, '');
   const page = servicePages[slug];
-  const faqs = serviceFaqs[slug] || [];
+  const faqs = serviceFaqs[slug] || NO_FAQS;
 
   useEffect(() => {
     if (!page) return;
