@@ -2,22 +2,50 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { servicePages } from '../data/servicePages';
+import { serviceFaqs } from '../data/serviceFaqs';
 import NotFound from './NotFound';
 import './Services.css';
 import './ServicePage.css';
 
 const ServicePage = () => {
   const { pathname } = useLocation();
-  const page = servicePages[pathname.replace(/^\//, '')];
+  const slug = pathname.replace(/^\//, '');
+  const page = servicePages[slug];
+  const faqs = serviceFaqs[slug] || [];
 
   useEffect(() => {
     if (!page) return;
     document.title = page.title;
+    // Structured data so search and AI answer engines can read the service and its FAQ.
+    const data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: page.kicker.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()),
+          description: page.description,
+          url: `https://www.kenshomediagroup.com/${slug}`,
+          areaServed: { '@type': 'Country', name: 'Qatar' },
+          provider: { '@type': 'MarketingAgency', name: 'Kensho Media', url: 'https://www.kenshomediagroup.com' },
+        },
+        ...(faqs.length ? [{
+          '@type': 'FAQPage',
+          mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        }] : []),
+      ],
+    };
+    const tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.id = 'service-jsonld';
+    tag.textContent = JSON.stringify(data);
+    document.getElementById('service-jsonld')?.remove();
+    document.head.appendChild(tag);
     gsap.fromTo('.clip-text-inner-about',
       { y: '110%' },
       { y: '0%', duration: 1.5, stagger: 0.1, ease: 'expo.out', delay: 0.2 }
     );
-  }, [page]);
+    return () => document.getElementById('service-jsonld')?.remove();
+  }, [page, slug, faqs]);
 
   if (!page) return <NotFound />;
 
@@ -87,6 +115,21 @@ const ServicePage = () => {
                 </blockquote>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="service-faq">
+          <div className="container">
+            <span className="section-label">QUESTIONS</span>
+            <h2>FREQUENTLY ASKED</h2>
+            {faqs.map(([q, a]) => (
+              <div className="faq-item" key={q}>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
