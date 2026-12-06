@@ -22,7 +22,7 @@ const Contact = () => {
     const data = new FormData(form);
 
     try {
-      const response = await fetch("https://formspree.io/f/myklzwpk", { // REPLACABLE: mqkowpvr
+      const response = await fetch("https://formspree.io/f/mdezopkr", {
         method: "POST",
         body: data,
         headers: {
@@ -80,6 +80,7 @@ const Contact = () => {
             <p className="form-header">Provide us with a few details about your upcoming project or general inquiry. We selectively partner with brands aiming for massive growth.</p>
             
             <form className="clean-form" onSubmit={handleSubmit}>
+              <input type="text" name="_gotcha" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }} />
               <div className="input-block">
                 <input name="name" type="text" className="clean-input" placeholder="WHAT IS YOUR NAME? *" required />
               </div>
